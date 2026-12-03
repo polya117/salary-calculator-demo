@@ -9,7 +9,7 @@ RATES = {
     "Менеджер": 330,
 }
 
-NIGHT_MULTIPLIER = 1.25
+NIGHT_MULTIPLIER = 1.2
 
 
 def parse_shift(shift_str):
@@ -116,7 +116,7 @@ HTML = """<!doctype html>
 <body>
 <div class="container">
     <div class="top-bar"><h1>Калькулятор зарплаты</h1><button type="button" class="theme-toggle" id="themeBtn" onclick="toggleTheme()">🌙 Тёмная тема</button></div>
-    <div class="subtitle">В каждой смене можно указать 1 или 2 должности рядом (например: 10-16 и 16-00). Данные сохраняются автоматически.</div>
+    <div class="subtitle">Удобный учёт смен и расчёт заработной платы</div>
 
     <form method="post" id="salaryForm"><div class="card"><div class="card-header"><h2>Мои смены</h2><button type="button" class="btn-clear" onclick="clearPeriod('p1')">Очистить</button></div><div id="rows-p1"></div><div class="actions"><button type="button" class="btn-add" onclick="addRow('p1')">+ Добавить смену</button></div>{% if res1 %}{% if res1.error %}<div class="error">{{ res1.error }}</div>{% elif res1.rows %}<div class="summary"><table><tr><th>#</th><th>Смена и должности</th><th>День</th><th>Ночь</th><th>Сумма</th></tr>{% for row in res1.rows %}<tr><td>{{ row.num }}</td><td>{{ row.desc }}</td><td>{{ row.day_h }} ч</td><td>{{ row.night_h }} ч</td><td><b>{{ row.pay }} ₽</b></td></tr>{% endfor %}</table><b>Итого: {{ res1.total_money }} ₽</b> (День: {{ res1.total_day_h }} ч, Ночь: {{ res1.total_night_h }} ч)</div>{% endif %}{% endif %}</div><button type="submit" class="btn-calc" onclick="saveData()">Посчитать зарплату</button></form>
 
